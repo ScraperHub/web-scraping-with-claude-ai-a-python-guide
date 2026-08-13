@@ -33,7 +33,7 @@ class CrawlbaseResult:
     markdown: str
     crawled_url: str
     original_status: str
-    pc_status: str
+    cb_status: str
 
 
 def fetch_with_crawlbase(
@@ -67,19 +67,19 @@ def fetch_with_crawlbase(
     response.raise_for_status()
 
     original_status = response.headers.get("original_status", "unknown")
-    pc_status = response.headers.get("pc_status", "unknown")
+    cb_status = response.headers.get("cb_status", "unknown")
 
-    if pc_status != "200":
+    if cb_status != "200":
         raise RuntimeError(
             "Crawlbase could not crawl the page successfully. "
-            f"pc_status={pc_status}, original_status={original_status}"
+            f"cb_status={cb_status}, original_status={original_status}"
         )
 
     return CrawlbaseResult(
         markdown=response.text,
         crawled_url=response.headers.get("url", url),
         original_status=original_status,
-        pc_status=pc_status,
+        cb_status=cb_status,
     )
 
 
@@ -190,7 +190,7 @@ def main() -> None:
     save_markdown(result.markdown, args.output)
 
     print(f"Crawled URL: {result.crawled_url}")
-    print(f"Crawlbase status: pc_status={result.pc_status}, original_status={result.original_status}")
+    print(f"Crawlbase status: cb_status={result.cb_status}, original_status={result.original_status}")
     print(f"Markdown saved to: {args.output}")
 
     if args.skip_claude:
